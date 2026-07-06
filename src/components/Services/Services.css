@@ -1,0 +1,151 @@
+/* ==========================================================
+   Services
+   ========================================================== */
+
+.ac-services {
+  background: linear-gradient(180deg, transparent, rgba(255, 250, 243, 0.5) 50%, transparent);
+}
+
+.ac-services__header {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 40px;
+  align-items: end;
+  margin-bottom: 50px;
+}
+
+.ac-services__header .section-title {
+  margin-top: 14px;
+}
+
+.ac-services__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.ac-service-card {
+  position: relative;
+  padding: 36px 30px 30px;
+  background: white;
+  border: 1px solid var(--color-rose-100);
+  border-radius: var(--radius-lg);
+  transition: all 0.4s var(--ease);
+  overflow: hidden;
+  isolation: isolate;
+  animation: ac-fade-up 0.8s var(--ease) backwards;
+}
+
+.ac-service-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--color-rose-400), var(--color-rose-600), var(--color-gold));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--ease);
+}
+
+.ac-service-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--color-rose-200);
+}
+
+.ac-service-card:hover::before {
+  transform: scaleX(1);
+}
+
+.ac-service-card__icon {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  background: linear-gradient(135deg, var(--color-rose-50), var(--color-rose-100));
+  color: var(--color-rose-500);
+  margin-bottom: 22px;
+  transition: all 0.3s var(--ease);
+}
+
+.ac-service-card:hover .ac-service-card__icon {
+  background: linear-gradient(135deg, var(--color-rose-500), var(--color-rose-700));
+  color: white;
+  transform: rotate(-6deg) scale(1.05);
+}
+
+.ac-service-card__num {
+  position: absolute;
+  top: 28px;
+  right: 28px;
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--color-rose-100);
+  line-height: 1;
+  user-select: none;
+}
+
+.ac-service-card h3 {
+  font-size: 1.4rem;
+  margin-bottom: 10px;
+  color: var(--color-stone-800);
+}
+
+.ac-service-card p {
+  color: var(--color-stone-500);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.ac-service-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.ac-service-card__tag {
+  padding: 5px 12px;
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--color-rose-600);
+  background: var(--color-rose-50);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-rose-100);
+}
+
+.ac-service-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-rose-500);
+  transition: gap 0.2s var(--ease);
+}
+
+.ac-service-card__link:hover {
+  gap: 10px;
+}
+
+@media (max-width: 1024px) {
+  .ac-services__header {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .ac-services__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .ac-services__grid {
+    grid-template-columns: 1fr;
+  }
+}
+

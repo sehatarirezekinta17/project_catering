@@ -1,0 +1,236 @@
+/* ==========================================================
+   Angelica Catering — Global Styles
+   Variabel, reset, dan utilitas yang dipakai seluruh komponen
+   ========================================================== */
+
+:root {
+  /* Brand */
+  --color-rose-50:  #fff5f1;
+  --color-rose-100: #ffe4d8;
+  --color-rose-200: #ffc7a8;
+  --color-rose-300: #ff9d70;
+  --color-rose-400: #e87147;
+  --color-rose-500: #c84a25;   /* primary brand */
+  --color-rose-600: #a8391c;
+  --color-rose-700: #822b16;
+  --color-rose-800: #5b1d10;
+  --color-rose-900: #3a1109;
+
+  /* Neutral */
+  --color-cream-50:  #fffaf3;
+  --color-cream-100: #fdf3e6;
+  --color-cream-200: #f7e6cc;
+  --color-cream-300: #ecd2a8;
+
+  --color-stone-50:  #faf6f1;
+  --color-stone-100: #f1ebe3;
+  --color-stone-200: #d8cec2;
+  --color-stone-300: #b6a896;
+  --color-stone-400: #8a7c6a;
+  --color-stone-500: #5d5247;
+  --color-stone-600: #3f362d;
+  --color-stone-700: #2a221b;
+  --color-stone-800: #1a140f;
+  --color-stone-900: #0e0a07;
+
+  /* Accents */
+  --color-gold:    #c79a4a;
+  --color-gold-soft: #f3e2bd;
+  --color-navy:    #1f2a44;
+  --color-success: #1f9d5a;
+
+  /* Footer palette (deep maroon) */
+  --color-footer-bg:    #2b0a0c;
+  --color-footer-bg-2:  #3a0d10;
+  --color-footer-line:  #6a1a1e;
+  --color-footer-text:  #f3d8b5;
+  --color-footer-muted: #b58a6c;
+
+  /* Layout tokens */
+  --max-width: 1200px;
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --radius-xl: 40px;
+  --radius-full: 999px;
+
+  /* Shadows */
+  --shadow-sm: 0 4px 12px rgba(91, 29, 16, 0.06);
+  --shadow-md: 0 12px 28px rgba(91, 29, 16, 0.10);
+  --shadow-lg: 0 24px 48px rgba(91, 29, 16, 0.14);
+  --shadow-xl: 0 36px 72px rgba(91, 29, 16, 0.18);
+
+  /* Typography */
+  --font-display: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  --font-body:    'Poppins', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  line-height: 1.6;
+  color: var(--color-stone-700);
+  background:
+    radial-gradient(circle at top left, rgba(247, 230, 204, 0.5), transparent 30%),
+    radial-gradient(circle at bottom right, rgba(255, 199, 168, 0.25), transparent 35%),
+    linear-gradient(180deg, var(--color-cream-50) 0%, #fdf3e6 60%, #faf6f1 100%);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-synthesis: none;
+}
+
+img,
+picture,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  color: var(--color-stone-800);
+  margin: 0;
+  line-height: 1.15;
+  font-weight: 700;
+}
+
+p {
+  margin: 0;
+}
+
+::selection {
+  background: var(--color-rose-200);
+  color: var(--color-stone-800);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-cream-100);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-rose-200);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-rose-300);
+}
+
+/* Utilitas */
+.container {
+  width: min(var(--max-width), 100% - 32px);
+  margin: 0 auto;
+}
+
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--color-rose-500);
+  background: var(--color-rose-50);
+  border: 1px solid var(--color-rose-100);
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+}
+
+.section-title {
+  font-size: clamp(1.9rem, 3.2vw, 2.8rem);
+  margin: 16px 0 12px;
+  color: var(--color-stone-800);
+}
+
+.section-subtitle {
+  color: var(--color-stone-500);
+  max-width: 60ch;
+  font-size: 1.02rem;
+}
+
+.section {
+  padding: 80px 0;
+  position: relative;
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 56px 0;
+  }
+}
+
+/* Animations */
+@keyframes ac-fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes ac-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+
+@keyframes ac-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(31, 157, 90, 0.5); }
+  70%  { box-shadow: 0 0 0 16px rgba(31, 157, 90, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(31, 157, 90, 0); }
+}
+
+@keyframes ac-rotate {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes ac-shine {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  animation: ac-fade-up 0.9s var(--ease) forwards;
+}
+

@@ -1,0 +1,27 @@
+/* ==========================================================
+   App-level styles
+   Setiap komponen sudah punya CSS sendiri, file ini hanya
+   berisi gaya tambahan yang melintasi seluruh halaman.
+   ========================================================== */
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app main {
+  flex: 1;
+}
+
+/* Smooth scroll offset karena navbar fixed */
+section[id] {
+  scroll-margin-top: 100px;
+}
+
+/* Selection brand color */
+::selection {
+  background: var(--color-rose-200);
+  color: var(--color-stone-800);
+}
+
